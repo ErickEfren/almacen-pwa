@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0f1117" />
+<title>Tienda sin conexión</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="iconos/icono-192.png" />
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png" />
+<link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <h1>Tienda sin conexión</h1>
+  <p class="sub">Aplicación instalable que hace pedidos al servidor de la tienda. Si te quedas sin internet, el pedido se guarda en el teléfono y se envía solo cuando vuelve la conexión. El servidor decide al final si había existencias, así que un pedido hecho sin conexión todavía puede rechazarse.</p>
+
+  <div class="barra">
+    <span class="pill conexion" id="conexion"></span>
+    <span id="estadoPwa"></span>
+    <button id="instalar" hidden>Instalar aplicación</button>
+  </div>
+
+  <div class="columnas">
+    <div class="panel">
+      <h2>Productos</h2>
+      <div id="productos"></div>
+      <p class="nota" id="notaProductos"></p>
+      <button id="reabastecer" type="button">Reabastecer tienda</button>
+    </div>
+
+    <div class="panel">
+      <h2>Nuevo pedido</h2>
+      <form id="formulario">
+        <label>Producto<select id="producto"></select></label>
+        <label>Cantidad<input id="cantidad" type="number" min="1" max="1000" value="2" required /></label>
+        <label class="ancho">Tu nombre<input id="cliente" type="text" maxlength="40" required /></label>
+        <div class="ancho"><button id="enviar" type="submit">Hacer pedido</button></div>
+      </form>
+      <div class="resultado" id="resultado"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Mis pedidos</h2>
+    <div class="barra"><span id="resumenCola"></span><button id="sincronizar">Enviar pendientes</button></div>
+    <div class="tabla" id="pedidos"></div>
+  </div>
+
+  <script src="pwa.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

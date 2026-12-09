@@ -1,0 +1,11 @@
+{
+  "name": "tienda-pwa",
+  "version": "1.0.0",
+  "description": "PWA instalable que hace pedidos a un servidor real y los guarda sin conexion para enviarlos despues con Idempotency-Key.",
+  "main": "servidor.js",
+  "type": "commonjs",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node servidor.js"
+  }
+}
